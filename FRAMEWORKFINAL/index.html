@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background: #6b4c4c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+          
+        }
+
+        #areaJogo {
+            background: #bbff00;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<!-- O projeto funciona igual um framework prqueno pra criar um jogo usando  HTML pra montar o cenário. 
+A ideia principal é fazer com que qualquer pessoa consiga construir um labirinto, definir onde fica o jogador e onde fica o objetivo final sem precisar editar nada no JavaScript 
+O código JS já tá preparado para ler as tags personalizadas colocadas diretamente no HTML, e a partir disso ele monta o jogo automaticamente dentro do canvas
+No HTML você coloca tags chamadas <retangulo> e <arco>. 
+O js percorre essas tags quando a página inicia e transforma cada uma delas em um objeto do jogo. 
+O <retangulo> representa as paredes, limites ou qualquer um dos obstáculo. Você mesmo vai definir a posição X, a posição Y, a largura, a altura e a cor, conforme você configurar. 
+O <arco> representa círculos, e pode ser tanto o objetivo quanto o jogador. O jogador é definido colocando o atributo player="1". Já o objetivo é definido com fim="1". 
+É certo um só jogador, mas os retangulos voce vai criando quantos quiser ao decorrer do mapa para dificultar ou facilitar mais
+Depois que o JavaScript coleta esses elementos ele desenha tudo no canvas. As paredes viram blocos que o jogador não consegue atravessar
+O movimento do jogador é feito pelas setas do teclado (As setas, não WASD). 
+Toda vez que o jogador tenta andar tem a função que verifica colisões, se ele bater em uma parede ele é empurrado para fora e não pode atravessa
+Tudo que você quiser criar ou editar ou excluir voce vai fazer aqui no html. 
+Por exemplo voce quer criar uma nova parede como obstaculo, é só escrever:
+<retangulo px="100" py="50" width="20" height="200" cor="black"></retangulo> (Voce segue o padrão e deixa essa nova parede junto com as outras aqui no html)
+Esse codigo gera  uma parede vertical. O mesmo vale para o ponto final que é um arco com um raio e uma cor. 
+Desse jeito da pra construir o mapa como quiser, só adicionando removendo ou mudando a posição dessas tags. Não precisa tocar em mais nada porque o codigo já cuida do desenho 
+da colisão da física básica e da movimentação do jogo todo, voce só mexe aqi no html pra ir mudando e adcionando coisas no visual
+Da até pra mexer no tamanho do mapa, se quiser um mapa maior ou menor é só alterar o width e o height do próprio canvas e tudo adapta automatico
+A única coisa é sempre manter um jogador e um ponto final para vitoria. 
+O restante: as paredes, os caminhos, os corredores divisórias e etc fica livre para montar como achar melhor.
+Em resumo mesmo sem entender JavaScript da pra criar esse jogo só escrevendo e adcionando ou removendo no html com tags prontas
+Pois tudo ja está funcionando e preparado para receber novas atualizações conforme foi citado já, Basicamente isso -->
+<body>
+
+    <!-- Tamanho da tela do jogo-->
+    <canvas id="areaJogo" width="900" height="500"></canvas>
+    <!-- Tamanho da tela do jogo-->
+
+
+    <!-- Circulo ponto final -->
+    <arco px="750" py="260" raio="20" cor="red" fim="1"></arco>
+    <!-- Circulo ponto final -->
+
+
+    <!-- Boneco Circulo Jogador -->
+    <arco px="30" py="30" raio="15" cor="gray" player="1"></arco>
+    <!-- Boneco Circulo Jogador -->
+
+
+    <!-- Dados da borda do retangulo que envolve a tela do jogo -->
+    <retangulo px="0" py="0" width="900" height="5" cor="black"></retangulo>
+    <retangulo px="0" py="0" width="10" height="500" cor="black"></retangulo>
+    <retangulo px="890" py="0" width="10" height="500" cor="black"></retangulo>
+    <retangulo px="0" py="490" width="900" height="10" cor="black"></retangulo>
+    <!-- Dados da borda do retangulo que envolve a tela do jogo -->
+
+    <!-- Paredes do labirinto, pode editar, adcionar ou excluir aqui dentro -->
+    <retangulo px="120" py="100" width="20" height="120" cor="black"></retangulo>
+    <retangulo px="120" py="0" width="20" height="120" cor="black"></retangulo>
+    <retangulo px="165" py="250" width="150" height="20" cor="black"></retangulo>
+    <retangulo px="165" py="300" width="150" height="250" cor="black"></retangulo>
+    <retangulo px="450" py="70" width="20" height="180" cor="black"></retangulo>
+    <retangulo px="450" py="250" width="180" height="20" cor="black"></retangulo>
+
+    <retangulo px="700" py="90" width="20" height="200" cor="black"></retangulo>
+    <retangulo px="700" py="290" width="150" height="20" cor="black"></retangulo>
+    <retangulo px="350" py="30" width="15" height="435" cor="black"></retangulo>
+    <!-- Paredes do labirinto, pode editar, adcionar ou excluir aqui dentro -->
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
